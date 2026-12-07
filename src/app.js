@@ -6,11 +6,12 @@ const profileRouter = require('./routes/profile');
 const requestRouter = require('./routes/request');
 const userRouter = require('./routes/user');
 const cors = require("cors");
+const BASE_URL = require('./utils/constant');
 
 const app = express();
 
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: BASE_URL,
     credentials: true
 }));
 
