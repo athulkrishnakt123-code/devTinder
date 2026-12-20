@@ -7,7 +7,7 @@ const userRouter = express.Router();
 
 userRouter.get("/user/requests/received", userAuth, async (req, res) => {
     try{
-        const USER_SAFE_DATA = "firstName lastName gender age"
+        const USER_SAFE_DATA = "firstName lastName gender age skills about"
         const receivedRequests = await ConnectionRequest.find({
             toUserId : req.user._id,
             status : "interested"
@@ -62,7 +62,7 @@ userRouter.get("/user/feed", userAuth, async (req, res) => {
 
         const skip = (page - 1) * limit;
 
-        const USER_SAFE_DATA = "firstName lastName gender age"
+        const USER_SAFE_DATA = "firstName lastName gender age about photoUrl skills"
         const connectionRequests = await ConnectionRequest.find({
             $or : [
                 { fromUserId : req.user._id },
