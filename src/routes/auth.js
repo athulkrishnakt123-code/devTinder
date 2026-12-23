@@ -27,11 +27,14 @@ authRouter.post("/signup", async (req, res) => {
             gender
         });
 
-        await user.save();
-        res.send("User Saved Successfully");
+        const savedUser = await user.save();
+        const token = await savedUser.getJWT();
+        //add token with cookie and send to the user
+        res.cookie("token", token, {expires: new Date(Date.now() + 86400000)});
+        res.json( { message : "User Saved Successfully", data : savedUser } );
 
     }catch(error){
-        res.status(404).send("ERROR : " + error.message);
+        res.status(404).send("ERROR : " + error);
     };
 });
 
