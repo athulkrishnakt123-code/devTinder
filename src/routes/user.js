@@ -24,7 +24,7 @@ userRouter.get("/user/requests/received", userAuth, async (req, res) => {
 
 userRouter.get("/user/connections", userAuth, async (req, res) => {
     try{
-        const USER_SAFE_DATA = "firstName lastName skills photoUrl gender age";
+        const USER_SAFE_DATA = "firstName lastName skills photoUrl gender age about";
 
         const connections = await ConnectionRequest.find({
             $or : [
